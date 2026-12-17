@@ -7,12 +7,35 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+/* Soft fade when moving between pages (ignored by browsers without support) */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: #fafbfc;
     color: #1a2a3a;
     line-height: 1.68;
-    scroll-behavior: smooth;
 }
 
 .container {
@@ -32,11 +55,28 @@ header {
     border-bottom: 3px solid #c8a96e;
 }
 
-header h1 {
+header h1, header .site-name {
     font-size: 2.4rem;
     font-weight: 600;
     letter-spacing: -0.5px;
     margin-bottom: 0.3rem;
+}
+
+/* Shorter banner on every page except Home */
+header.compact {
+    padding: 1.3rem 0;
+}
+
+header.compact .site-name {
+    font-size: 1.6rem;
+    line-height: 1.4;
+    margin-bottom: 0;
+    opacity: 1;
+    letter-spacing: -0.5px;
+}
+
+header.compact p {
+    font-size: 0.9rem;
 }
 
 header p {
@@ -100,9 +140,13 @@ nav a.active {
 .hero, .hero-container {
     background-color: white;
     padding: 2.5rem;
-    margin: 0;
+    margin: 2rem 0;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.page-heading + .hero {
+    margin-top: 0;
 }
 
 .hero-container {
@@ -115,14 +159,6 @@ nav a.active {
 .text-column {
     flex: 1.5;
     min-width: 280px;
-}
-
-.text-column h2 {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: #1a2a3a;
-    margin-bottom: 1.2rem;
-    line-height: 1.5;
 }
 
 .text-column p {
@@ -210,15 +246,39 @@ nav a.active {
     padding-bottom: 1rem;
 }
 
-.section-title {
-    font-size: 1.6rem;
+/* One style for every section heading */
+.section-title,
+.content-section h2,
+.publications h2,
+.teaching-card h2 {
+    font-size: 1.5rem;
     font-weight: 600;
     color: #1a2a3a;
     letter-spacing: -0.3px;
+    line-height: 1.45;
+}
+
+.content-section h2,
+.publications h2,
+.teaching-card h2 {
+    margin-bottom: 1rem;
 }
 
 .page-heading {
-    padding: 2rem 0 0.5rem;
+    padding: 2rem 0 1.5rem;
+}
+
+.back-link {
+    display: table;
+    margin-bottom: 0.8rem;
+    color: #2c7da0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
 }
 
 .page-heading h1 {
@@ -228,17 +288,22 @@ nav a.active {
     border-bottom: 2px solid #c8a96e;
     padding-bottom: 0.5rem;
     display: inline-block;
+    line-height: 1.4;
+}
+
+/* Simulation pages carry full paper titles, so the heading is a little smaller */
+.page-heading.paper-heading h1 {
+    font-size: 1.6rem;
 }
 
 /* ─────────────────────────────────────────────── */
 /* Project & Visualization Cards                   */
 /* ─────────────────────────────────────────────── */
 
-.project-grid, .visualizations {
+.card-stack {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.8rem;
-    margin: 1.8rem 0;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
 }
 
 .project-card, .viz-card {
@@ -298,8 +363,11 @@ nav a.active {
     padding: 0.5rem 1rem;
     border-radius: 6px;
     text-decoration: none;
+    font-family: inherit;
     font-weight: 500;
     font-size: 0.85rem;
+    line-height: 1.68;
+    vertical-align: middle;
     transition: all 0.2s ease;
     margin: 0.3rem 0.2rem 0.3rem 0;
     border: none;
@@ -310,6 +378,17 @@ nav a.active {
     background-color: #c8a96e;
     color: #1a2a3a;
     transform: translateY(-1px);
+}
+
+/* Lighter button for paper links; solid .btn is for main actions */
+.btn-outline {
+    background-color: transparent;
+    color: #1a2a3a;
+    box-shadow: inset 0 0 0 1px #b9c3cf;
+}
+
+.btn-outline:hover {
+    box-shadow: inset 0 0 0 1px #c8a96e;
 }
 
 button.btn {
@@ -329,7 +408,7 @@ button.btn:focus {
     display: flex;
     gap: 2rem;
     align-items: flex-start;
-    margin: 2rem 0;
+    margin: 0 0 2rem;
 }
 
 .research-sidebar, .talks-sidebar {
@@ -374,6 +453,12 @@ button.btn:focus {
     color: #c8a96e;
 }
 
+.research-sidebar a.active {
+    background: #f8f9fc;
+    box-shadow: inset 3px 0 0 #c8a96e;
+    font-weight: 600;
+}
+
 .research-main, .talks-main {
     flex: 1;
     min-width: 0;
@@ -393,13 +478,6 @@ button.btn:focus {
 /* ─────────────────────────────────────────────── */
 /* Teaching & Talks Listings                       */
 /* ─────────────────────────────────────────────── */
-
-.teaching-card h2 {
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: #1a2a3a;
-    margin-bottom: 1rem;
-}
 
 .teaching-card h3 {
     font-size: 1.05rem;
@@ -447,8 +525,13 @@ button.btn:focus {
     border-bottom: 1px solid #eef2f6;
 }
 
+.talk-entry:first-child {
+    padding-top: 0;
+}
+
 .talk-entry:last-child {
     border-bottom: none;
+    padding-bottom: 0;
 }
 
 .talk-date {
@@ -475,13 +558,6 @@ button.btn:focus {
 /* ─────────────────────────────────────────────── */
 /* Publications & Lists                            */
 /* ─────────────────────────────────────────────── */
-
-.publications h2 {
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: #1a2a3a;
-    margin-bottom: 1rem;
-}
 
 .pub-list {
     list-style: none;
@@ -510,17 +586,19 @@ button.btn:focus {
 /* Press Coverage / Tabs                           */
 /* ─────────────────────────────────────────────── */
 
-.press-tabs {
+.press-tabs, .sim-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
     border-bottom: 2px solid #eef2f6;
 }
 
-.press-tab {
+.press-tab, .sim-tab {
     background: none;
     border: none;
     padding: 0.8rem 1.2rem;
+    font-family: inherit;
     font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
@@ -530,12 +608,12 @@ button.btn:focus {
     margin-bottom: -2px;
 }
 
-.press-tab:hover:not(.active) {
+.press-tab:hover:not(.active), .sim-tab:hover:not(.active) {
     background: #f5f5f5;
     color: #1a2a3a;
 }
 
-.press-tab.active {
+.press-tab.active, .sim-tab.active {
     color: #1a2a3a;
     background: #f8f9fc;
     border-bottom: 2px solid #c8a96e;
@@ -567,14 +645,59 @@ button.btn:focus {
 }
 
 /* ─────────────────────────────────────────────── */
-/* Video Containers                                */
+/* Simulation Pages & Videos                       */
 /* ─────────────────────────────────────────────── */
+
+.sim-intro .authors {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.sim-intro .paper-links {
+    margin-bottom: 1.2rem;
+}
+
+.sim-intro .paper-links .status {
+    color: #555;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-left: 0.4rem;
+}
+
+.sim-intro p + p {
+    margin-top: 1rem;
+}
+
+.sim-intro .authors + .paper-links {
+    margin-top: 0;
+}
+
+.sim-heading {
+    margin: 2.5rem 0 1.2rem;
+}
+
+.sim-panel {
+    display: none;
+}
+
+.sim-panel.active {
+    display: block;
+}
+
+.sim-note {
+    font-size: 0.9rem;
+    color: #555;
+    padding: 1rem 1.2rem;
+    background: #f8f9fc;
+    border-radius: 8px;
+    border-left: 3px solid #c8a96e;
+}
 
 .video-container2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-    margin: 2rem 0;
+    margin: 1.5rem 0 2rem;
 }
 
 .video-panel {
@@ -610,11 +733,15 @@ video {
 /* Contact Page                                    */
 /* ─────────────────────────────────────────────── */
 
-.contact-info h2 {
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: #1a2a3a;
-    margin-bottom: 1.2rem;
+.contact-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.contact-info .location:last-child {
+    margin-bottom: 0;
 }
 
 .location {
@@ -727,6 +854,10 @@ footer a:hover {
         font-size: 1.8rem;
     }
 
+    header.compact .site-name {
+        font-size: 1.4rem;
+    }
+
     header p {
         font-size: 0.95rem;
     }
@@ -740,9 +871,13 @@ footer a:hover {
         font-size: 0.85rem;
     }
 
-    .hero-container {
+    .hero-container, .contact-layout {
         flex-direction: column;
         gap: 2rem;
+    }
+
+    .hero, .hero-container {
+        padding: 1.5rem;
     }
 
     .text-column {
@@ -750,15 +885,14 @@ footer a:hover {
         min-width: 0;
     }
 
-    .text-column h2 {
-        font-size: 1.25rem;
-    }
-
     .image-column, .image-column2 {
         width: 100%;
     }
 
-    .section-title {
+    .section-title,
+    .content-section h2,
+    .publications h2,
+    .teaching-card h2 {
         font-size: 1.35rem;
     }
 
@@ -766,9 +900,13 @@ footer a:hover {
         font-size: 1.6rem;
     }
 
-    .project-grid, .visualizations {
-        grid-template-columns: 1fr;
-        gap: 1.2rem;
+    .page-heading.paper-heading h1 {
+        font-size: 1.4rem;
+    }
+
+    .press-tab, .sim-tab {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.85rem;
     }
 
     .btn {
@@ -798,8 +936,15 @@ footer a:hover {
         gap: 1rem;
     }
 
-    .section-title {
+    .section-title,
+    .content-section h2,
+    .publications h2,
+    .teaching-card h2 {
         font-size: 1.2rem;
+    }
+
+    .page-heading.paper-heading h1 {
+        font-size: 1.3rem;
     }
 
     .profile-info {
