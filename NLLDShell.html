@@ -50,8 +50,8 @@
                 <a href="https://arxiv.org/abs/2609.30376" target="_blank" class="btn btn-outline">arXiv:2609.30376</a>
                 <span class="status">Submitted to ApJ</span>
             </p>
-            <p>Using fully kinetic particle-in-cell (PIC) simulations, we show that the cosmic-ray (CR) streaming instability driven by CRs with a shell momentum distribution saturates through <strong>gyro-phase bunching</strong> around the resonantly driven Alfv&eacute;n waves. Fluid-PIC (FPIC) simulations with both ideal and Landau closures reproduce the same saturation amplitude, \(\delta B/B_0 \approx 0.25\), and the same bunching mechanism &mdash; including the ideal-closure run, in which nonlinear Landau damping (NLLD) is entirely absent by construction. This indicates that NLLD is <em>not</em> the dominant saturation channel at our parameters (\(v_A = 0.01c\), \(n_{\rm CR}/n_i = 0.01\)), in tension with common assumptions in subgrid CR-transport models.</p>
-            <p>Below, for each of the four simulations shown in Figures&nbsp;2 and 4 of the paper, we show two animations: (1) the evolution of the CR ion phase-space distribution together with the helicity-resolved magnetic-field Fourier amplitudes, and (2) the gyro-phase bunching of CR ions at resonant pitch angles (\(\mu \in [0.9,1.0]\) driving right-handed modes, and \(\mu \in [-1.0,-0.9]\) driving left-handed modes) around the driven waves.</p>
+            <p>Using fully kinetic particle-in-cell (PIC) simulations, we show that the cosmic-ray (CR) streaming instability driven by CRs with a shell momentum distribution saturates through <strong>gyro-phase bunching</strong> around the resonantly driven Alfv&eacute;n waves. Fluid-PIC (FPIC) simulations with both ideal and Landau closures reproduce the same saturation amplitude, \(\delta B/B_0 \approx 0.2\), and the same bunching mechanism &mdash; including the ideal-closure run, in which nonlinear Landau damping (NLLD) is entirely absent by construction. This indicates that NLLD is <em>not</em> the dominant saturation channel at our parameters (\(v_A = 0.01c\), \(n_{\rm CR}/n_i = 0.01\), and plasma \(\beta = 0.02\)). Recent FPIC simulations at \(\beta = 1\) and a 20 times lower CR density support this conclusion for self-generated waves, in tension with common assumptions of CR transport models.</p>
+            <p>Below, for each of the four simulations shown in Figures&nbsp;2 and 4 of the paper, we show two animations: (1) the evolution of the CR ion phase-space distribution, together with the CR drift speed, the amplitudes of the right- and left-handed waves, the magnetic field along the domain, and its helicity-resolved spectrum; and (2) the gyro-phase bunching of CR ions that are resonant with the right-handed waves (\(\mu \in [0.9,1.0]\)) and with the left-handed waves (\(\mu \in [-1.0,-0.9]\)), where \(\mu\) is the pitch-angle cosine in the CR rest frame. White lines show the phase of these waves. All animations use the same axes, colors, and time steps and run to \(t\,\Omega_i = 850\), except for the PIC simulation, which currently ends at \(t\,\Omega_i \approx 711\).</p>
         </div>
 
         <h2 class="section-title sim-heading">Simulation Animations</h2>
@@ -63,72 +63,72 @@
         </div>
 
         <div id="pic5" class="sim-panel active">
-            <p class="sim-note">Fully kinetic PIC simulation, domain \(L \simeq 5.42\,\lambda_m\). Background electrons and ions are evolved kinetically, so NLLD is included self-consistently with no approximation.</p>
+            <p class="sim-note">Fully kinetic PIC simulation, domain \(L \simeq 5.43\,\lambda_m\). Background electrons and ions are evolved kinetically, so NLLD is included self-consistently with no approximation.</p>
             <div class="video-container2">
                 <div class="video-panel">
                     <div class="video-title">Phase-space evolution &amp; helicity-resolved Fourier amplitudes</div>
                     <video controls>
-                        <source src="Videos/NLLDShell/PIC_5lm_PhaseSpace.webm" type="video/webm">
+                        <source src="Videos/NLLDShell/PIC_5lm_PhaseSpace.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="video-panel">            
                     <div class="video-title">Gyro-phase bunching at resonant pitch angles</div>
                     <video controls>
-                        <source src="Videos/NLLDShell/PIC_5lm_Gyrophase.webm" type="video/webm">
+                        <source src="Videos/NLLDShell/PIC_5lm_Gyrophase.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
         </div>
 
         <div id="fpicideal5" class="sim-panel">
-            <p class="sim-note">FPIC simulation with an ideal-fluid closure for the background, domain \(L \simeq 5.42\,\lambda_m\). This closure omits NLLD (and any other background damping channel) entirely by construction.</p>
+            <p class="sim-note">FPIC simulation with an ideal-fluid closure for the background, domain \(L \simeq 5.43\,\lambda_m\). This closure omits NLLD (and any other background damping channel) entirely by construction.</p>
             <div class="video-container2">
                 <div class="video-panel">
                     <div class="video-title">Phase-space evolution &amp; helicity-resolved Fourier amplitudes</div>
                     <video controls>
-                        <source src="Videos/NLLDShell/FPICIdeal_5lm_PhaseSpace.webm" type="video/webm">
+                        <source src="Videos/NLLDShell/FPICIdeal_5lm_PhaseSpace.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="video-panel">
                     <div class="video-title">Gyro-phase bunching at resonant pitch angles</div>
                     <video controls>
-                        <source src="Videos/NLLDShell/FPICIdeal_5lm_Gyrophase.webm" type="video/webm">
+                        <source src="Videos/NLLDShell/FPICIdeal_5lm_Gyrophase.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
         </div>
 
         <div id="fpiclandau5" class="sim-panel">
-            <p class="sim-note">FPIC simulation with a Landau-fluid closure (the \(R_{31}\) closure of Hunana et al. 2018) for the background, domain \(L \simeq 5.42\,\lambda_m\). This closure approximates linear and nonlinear Landau damping.</p>
+            <p class="sim-note">FPIC simulation with a Landau-fluid closure (the \(R_{31}\) closure of Hunana et al. 2018) for the background, domain \(L \simeq 5.43\,\lambda_m\). This closure approximates linear and nonlinear Landau damping.</p>
             <div class="video-container2">
                 <div class="video-panel">
                     <div class="video-title">Phase-space evolution &amp; helicity-resolved Fourier amplitudes</div>
                     <video controls>
-                        <source src="./Videos/NLLDShell/FPICLandau_5lm_PhaseSpace.webm" type="video/webm">
+                        <source src="./Videos/NLLDShell/FPICLandau_5lm_PhaseSpace.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="video-panel">
                     <div class="video-title">Gyro-phase bunching at resonant pitch angles</div>
                     <video controls>
-                        <source src="./Videos/NLLDShell/FPICLandau_5lm_Gyrophase.webm" type="video/webm">
+                        <source src="./Videos/NLLDShell/FPICLandau_5lm_Gyrophase.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
         </div>
 
         <div id="fpicideal50" class="sim-panel">
-            <p class="sim-note">FPIC simulation with an ideal-fluid closure, extended domain \(L \simeq 54.2\,\lambda_m\) (\(6000\,c/\omega_{pi}\)). Used to demonstrate that the saturation amplitude and gyro-phase-bunching mechanism are local and independent of domain size.</p>
+            <p class="sim-note">FPIC simulation with an ideal-fluid closure, extended domain \(L \simeq 54.3\,\lambda_m\) (\(5830\,c/\omega_{pi}\)). Used to demonstrate that the saturation amplitude and gyro-phase-bunching mechanism are local and independent of domain size. The magnetic-field and gyro-phase panels show 10% of this domain; all other panels use the whole domain.</p>
             <div class="video-container2">
                 <div class="video-panel">
                     <div class="video-title">Phase-space evolution &amp; helicity-resolved Fourier amplitudes</div>
                     <video controls>
-                        <source src="Videos/NLLDShell/FPICIdeal_50lm_PhaseSpace.webm" type="video/webm">
+                        <source src="Videos/NLLDShell/FPICIdeal_50lm_PhaseSpace.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="video-panel">
                     <div class="video-title">Gyro-phase bunching at resonant pitch angles</div>
                     <video controls>
-                        <source src="Videos/NLLDShell/FPICIdeal_50lm_Gyrophase.webm" type="video/webm">
+                        <source src="Videos/NLLDShell/FPICIdeal_50lm_Gyrophase.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
