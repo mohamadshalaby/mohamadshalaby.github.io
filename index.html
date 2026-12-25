@@ -15,18 +15,19 @@
     </script>
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <header>
         <div class="container">
             <h1>Mohamad Shalaby</h1>
-            <p>Plasma Astrophysicist &nbsp;|&nbsp; HAPI Research Associate</p>
+            <p>Plasma Astrophysicist <span>HAPI Research Associate</span></p>
         </div>
     </header>
 
-    <nav>
+    <nav aria-label="Main">
         <div class="container">
             <ul>
-                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="research.html">Research</a></li>
                 <li><a href="teaching.html">Teaching</a></li>
                 <li><a href="talks.html">Talks</a></li>
@@ -35,126 +36,158 @@
         </div>
     </nav>
 
-    <div class="container">
+    <main class="container" id="main" tabindex="-1">
 
-        <section class="hero-container">
-            <div class="text-column">
-                <p class="lead-text">
-                    I am a theoretical and computational astrophysicist interested in the formation and evolution of cosmic structures. My research spans scales from cosmological down to solar, with a focus on the dynamical instabilities that shape dark matter dynamics, cosmic-ray transport, and particle acceleration at shocks.
-                </p>
-                <p>
-                    <a href="research.html" class="btn">Explore my research</a>
-                </p>
-                
-				<p style="font-size: 0.95rem; color: #666; margin-bottom: 1.5rem;">
-					<a href="https://scholar.google.ca/citations?user=KCgpd4UAAAAJ&hl=en" target="_blank" class="btn btn-outline">Publications: Google Scholar</a>
-				</p>
-
-            </div>
-            <div class="image-column">
-                <img src="images/PIC.jpeg" alt="Mohamad Shalaby">
-                <div class="profile-info">
-                    <h3>Mohamad Shalaby</h3>
-                    <p>
-                        <a href="https://uwaterloo.ca/astrophysics-centre/" target="_blank">Waterloo Centre for Astrophysics</a><br>
-                        <a href="https://perimeterinstitute.ca/" target="_blank">Perimeter Institute for Theoretical Physics</a>
-                    </p>
-                    <p><a href="mailto:mshalaby@live.ca">mshalaby@live.ca</a></p>
+        <section class="hero-container" aria-label="About Mohamad Shalaby">
+            <div class="intro">
+                <p class="lead-text">I am a theoretical and computational astrophysicist interested in the formation and evolution of cosmic structures. My research spans scales from cosmological down to solar, with a focus on the dynamical instabilities that shape dark matter dynamics, cosmic-ray transport, and particle acceleration at shocks.</p>
+                <div class="intro-actions">
+                    <a href="research.html" class="btn">Explore my research <span aria-hidden="true">→</span></a>
+                    <a href="https://scholar.google.ca/citations?user=KCgpd4UAAAAJ&amp;hl=en" target="_blank" rel="noopener" class="btn btn-outline">Google Scholar <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-        </section>
-  
-
-        <section class="content-section">
-
-            <h2>Press Coverage</h2>
-            <div class="press-tabs">
-                <button class="press-tab active" data-tab="highlights">Highlights</button>
-                <button class="press-tab" data-tab="full">Complete List</button>
-            </div>
-
-            <div id="highlights" class="press-list">
-                <ul>
-                    <li><a href="https://perimeterinstitute.ca/news/new-study-widens-hunt-dark-photons" target="_blank">New Study Widens the Hunt for Dark Photons</a> – perimeterinstitute.ca</li>
-                    <li><a href="https://phys.org/news/2023-12-plasma-instability-nature-cosmic-rays.html" target="_blank">New plasma instability sheds light on the nature of cosmic rays</a> – phys.org</li>
-                    <li><a href="https://www.aip.de/en/news/new-plasma-instability/" target="_blank">AIP press release on new plasma instability</a> – AIP (English &amp; German)</li>
-                    <li><a href="https://scitechdaily.com/riding-the-cosmic-wave-how-plasma-instability-is-changing-our-view-of-the-universe/" target="_blank">Riding the Cosmic Wave: How Plasma Instability Is Changing Our View of the Universe</a> – SciTechDaily</li>
-                    <li><a href="https://www.leibniz-gemeinschaft.de/en/mainnavigation/neues/forschungsnachrichten/forschungsnachrichten-single/newsdetails/der-kosmischen-strahlung-auf-der-spur" target="_blank">Cosmic wave</a> – Leibniz Association</li>
-                    <li><a href="https://thedebrief.org/new-plasma-instability-discovery-could-revolutionize-our-understanding-of-cosmic-rays/" target="_blank">New Plasma Instability Discovery Could Revolutionize our Understanding of Cosmic Rays</a> – The Debrief</li>
-                    <li><a href="https://www.science-et-vie.com/ciel-et-espace/astrophysique/des-chercheurs-decouvrent-une-nouvelle-instabilite-du-plasma-qui-eclaire-la-nature-des-rayons-cosmiques-120507.html" target="_blank">Des chercheurs découvrent une nouvelle instabilité du plasma</a> – Science &amp; Vie (French)</li>
-                    <li><a href="https://aasnova.org/2019/03/18/missing-halos-in-the-high-energy-sky" target="_blank">Missing Halos in the High-Energy Sky</a> – AAS Nova (2019)</li>
-                    <li><a href="https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/growth-of-the-longitudinal-beamplasma-instability-in-the-presence-of-an-inhomogeneous-background/0FCD3273A3EBAA395ADBEB88B6A0C518" target="_blank">Featured Article on beam-plasma instability</a> – Journal of Plasma Physics (2020)</li>
-                </ul>
-            </div>
-
-            <div id="full" class="press-list" style="display: none;">
-                <ul>
-                    <li><a href="https://perimeterinstitute.ca/news/new-study-widens-hunt-dark-photons" target="_blank">New Study Widens the Hunt for Dark Photons</a> – perimeterinstitute.ca</li>
-                    <li><a href="https://phys.org/news/2023-12-plasma-instability-nature-cosmic-rays.html" target="_blank">New plasma instability sheds light on the nature of cosmic rays</a> – phys.org</li>
-                    <li><a href="https://www.research-in-germany.org/idw-news/en_US/2023/12/2023-12-12_New_plasma_instability_sheds_light_on_the_nature_of_cosmic_rays.html" target="_blank">German Simulations reveal a new plasma instability, shedding light on cosmic rays' nature</a> – research-in-germany.org</li>
-                    <li><a href="https://www.leibniz-gemeinschaft.de/en/mainnavigation/neues/forschungsnachrichten/forschungsnachrichten-single/newsdetails/der-kosmischen-strahlung-auf-der-spur" target="_blank">Cosmic wave</a> – Leibniz Association</li>
-                    <li><a href="https://www.supercomputingonline.com/latest/62714-german-simulations-reveal-a-new-plasma-instability-shedding-light-on-cosmic-rays-nature" target="_blank">Riding the Cosmic Wave: How Plasma Instability Is Changing Our View of the Universe</a> – supercomputingonline.com</li>
-                    <li><a href="https://issues.fr/surfer-sur-la-vague-cosmique-comment-linstabilite-du-plasma-change-notre-vision-de-lunivers/" target="_blank">Surfer sur la vague cosmique : l’instabilité du plasma change notre vision de l’univers</a> – issues.fr (French)</li>
-                    <li><a href="https://skycr.org/2023/12/14/una-nueva-inestabilidad-del-plasma-arroja-luz-sobre-la-naturaleza-de-los-rayos-cosmicos/" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – skycr.org (Spanish)</li>
-                    <li><a href="https://www.scienze.com/news/2023/12/navigando-linstabilita-del-plasma-la-rivoluzione-della-comprensione-dei-raggi-cosmici/" target="_blank">Navigando l’instabilità del plasma: la rivoluzione della comprensione dei raggi cosmici</a> – scienze.com (Italian)</li>
-                    <li><a href="https://www.bobfm.co.uk/cosmic-rays-are-not-rays/" target="_blank">Cosmic rays are not rays</a> – bobfm.co.uk</li>
-                    <li><a href="https://scitechdaily.com/riding-the-cosmic-wave-how-plasma-instability-is-changing-our-view-of-the-universe/" target="_blank">Riding the Cosmic Wave: How Plasma Instability Is Changing Our View of the Universe</a> – scitechdaily.com</li>
-                    <li><a href="https://list23.com/3644281-how-does-the-cosmic-wave-depend-on-plasma-instability/" target="_blank">How Does the Cosmic Wave Depend on Plasma Instability?</a> – list23.com</li>
-                    <li><a href="https://www.thedailyscience.org/new-plasma-instability-unveils-secrets-of-cosmic-rays-and-galactic-dynamics.html" target="_blank">New plasma instability unveils secrets of cosmic rays and galactic dynamics</a> – thedailyscience.org</li>
-                    <li><a href="https://www.brytfmonline.com/cosmic-rays-are-not-rays/" target="_blank">Cosmic rays are not rays</a> – brytfmonline.com</li>
-                    <li><a href="https://www.meteogiornale.it/2023/12/magazine/navigando-londa-cosmica-come-linstabilita-del-plasma-cambia-la-nostra-visione-delluniverso/" target="_blank">Navigando l’Onda Cosmica: Come l’Instabilità del Plasma Cambia la Nostra Visione dell’Universo</a> – meteogiornale.it (Italian)</li>
-                    <li><a href="https://rallymundial.net/los-rayos-cosmicos-no-son-rayos/" target="_blank">Los Rayos Cósmicos No Son Rayos</a> – rallymundial.net (Spanish)</li>
-                    <li><a href="https://www.raumfahrer.net/plasmainstabilitaet-gibt-aufschluss-ueber-ursprung-der-kosmischen-strahlung/" target="_blank">Plasmainstabilität gibt Aufschluss über Ursprung der kosmischen Strahlung</a> – raumfahrer.net (German)</li>
-                    <li><a href="https://www.cnbeta.com.tw/articles/science/1404869.htm" target="_blank">等离子体显示出的不稳定性彻底改变了学界对宇宙射线的认识</a> – cnbeta.com (Chinese)</li>
-                    <li><a href="https://www.astronews.com/news/artikel/2023/12/2312-010.shtml" target="_blank">Neue Plasmainstabilität entdeckt</a> – astronews.com (German)</li>
-                    <li><a href="https://www.innovations-report.com/physics-and-astronomy/new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays/" target="_blank">Neue Plasmainstabilität gibt Aufschluss über den Ursprung der kosmischen Strahlung</a> – innovations-report.com (German)</li>
-                    <li><a href="https://www.azoquantum.com/News.aspx?newsID=9986" target="_blank">Realizing the Nature of Cosmic Rays via Novel Plasma Instability</a> – azoquantum.com</li>
-                    <li><a href="https://idw-online.de/de/news825798" target="_blank">New plasma instability sheds light on the nature of cosmic rays</a> – idw-online.de</li>
-                    <li><a href="https://periodicovanguardia.mx/2023/12/14/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – periodicovanguardia.mx (Spanish)</li>
-                    <li><a href="https://newsroom.id/2023/12/16/bagaimana-ketidakstabilan-plasma-mengubah-pandangan-kita-tentang-alam-semesta/" target="_blank">Bagaimana Ketidakstabilan Plasma Mengubah Pandangan Kita tentang Alam Semesta</a> – newsroom.id (Indonesian)</li>
-                    <li><a href="https://newsbeezer.com/india/understanding-the-nature-of-cosmic-rays-through-novel-plasma-instability/" target="_blank">Understanding the nature of cosmic rays through novel plasma instability</a> – newsbeezer.com</li>
-                    <li><a href="https://pro-physik.de/nachrichten/der-ursprung-der-kosmischen-strahlung" target="_blank">Der Ursprung der kosmischen Strahlung</a> – pro-physik.de (German)</li>
-                    <li><a href="https://www.cronica.com.mx/academia/nuevo-rasgo-plasma-ilustra-naturaleza-rayos-cosmicos.html" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – cronica.com.mx (Spanish)</li>
-                    <li><a href="https://allnewspress.com/deutsch/wie-plasmainstabilitat-unsere-sicht-auf-das-universum-verandert/" target="_blank">Wie Plasmainstabilität unsere Sicht auf das Universum verändert</a> – allnewspress.com (German)</li>
-                    <li><a href="https://www.europapress.es/ciencia/astronomia/noticia-nuevo-rasgo-plasma-ilustra-naturaleza-rayos-cosmicos-20231213105126.html" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – europapress.es (Spanish)</li>
-                    <li><a href="https://reccom.org/raggi-cosmici-linstabilita-plasma-svela-nuovi-segreti/" target="_blank">Raggi cosmici: l’instabilità del plasma svela nuovi segreti</a> – reccom.org (Italian)</li>
-                    <li><a href="https://shkence.info/paqendrueshmeria-e-re-e-plazmes-hedh-drite-mbi-natyren-e-rrezeve-kozmike/" target="_blank">Paqëndrueshmëria e re e plazmës hedh dritë mbi natyrën e rrezeve kozmike</a> – shkence.info (Albanian)</li>
-                    <li><a href="https://p4-r5-01081.page4.com/_blog/22428-astronomie-new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays/" target="_blank">New plasma instability sheds light on the nature of cosmic rays</a> – page4.com</li>
-                    <li><a href="https://www.infobae.com/america/agencias/2023/12/13/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – infobae.com (Spanish)</li>
-                    <li><a href="https://www.lifetechnology.com/blogs/life-technology-science-news/new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays" target="_blank">New Plasma Instability Discovery Could Revolutionize our Understanding of Cosmic Rays</a> – lifetechnology.com</li>
-                    <li><a href="https://cest-pas-sorcier.fr/surfer-sur-la-vague-cosmique-linstabilite-du-plasma-revolutionne-notre-vision-de-lunivers/" target="_blank">SURFER SUR LA VAGUE COSMIQUE : L’INSTABILITÉ DU PLASMA RÉVOLUTIONNE NOTRE VISION DE L’UNIVERS</a> – cest-pas-sorcier.fr (French)</li>
-                    <li><a href="https://thedebrief.org/new-plasma-instability-discovery-could-revolutionize-our-understanding-of-cosmic-rays/" target="_blank">New Plasma Instability Discovery Could Revolutionize our Understanding of Cosmic Rays</a> – thedebrief.org</li>
-                    <li><a href="https://www.tayabeixo.org/astronoticias/2023/20231212_nueva-inestabilidad-del-plasma-arroja-luz-sobre-naturaleza-rayos-cosmicos.htm" target="_blank">New plasma instability sheds light on the nature of cosmic rays</a> – tayabeixo.org</li>
-                    <li><a href="https://www.lanacion.com.ar/agencias/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos-nid13122023/" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – lanacion.com.ar (Spanish)</li>
-                    <li><a href="https://www.inovacaotecnologica.com.br/noticias/noticia.php?artigo=raios-cosmicos-nao-raios-mas-tem-sim-seu-lado-raio&id=010130231226" target="_blank">Raios cósmicos não são raios - mas têm sim seu lado raio</a> – inovacaotecnologica.com.br (Portuguese)</li>
-                    <li><a href="https://charmingscience.com/new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays/" target="_blank">New Plasma Instability Discovery Could Revolutionize our Understanding of Cosmic Rays</a> – charmingscience.com</li>
-                    <li><a href="https://www.ferplei.com/noticias/2023/12/13/ciencia-un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – ferplei.com (Spanish)</li>
-                    <li><a href="https://portaltele.com.ua/news/kosmos/nova-nestabilnist-plazmi-prolivaye-svitlo-na-prirodu-kosmichnih-promeniv.html" target="_blank">Нова нестабільність плазми проливає світло на природу космічних променів</a> – portaltele.com.ua (Ukrainian)</li>
-                    <li><a href="https://invdes.com.mx/ciencia-ms/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – invdes.com.mx (Spanish)</li>
-                    <li><a href="https://www.notimerica.com/ciencia-tecnologia/noticia-nuevo-rasgo-plasma-ilustra-naturaleza-rayos-cosmicos-20231213105213.html" target="_blank">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – notimerica.com (Spanish)</li>
-                    <li><a href="https://www.science-et-vie.com/ciel-et-espace/astrophysique/des-chercheurs-decouvrent-une-nouvelle-instabilite-du-plasma-qui-eclaire-la-nature-des-rayons-cosmiques-120507.html" target="_blank">Des chercheurs découvrent une nouvelle instabilité du plasma qui éclaire la nature des rayons cosmiques</a> – science-et-vie.com (French)</li>
-                    <li><a href="https://www.techexplorist.com/cosmic-ray-particles-interact-surrounding-plasma/78494/" target="_blank">How do cosmic ray particles interact with the surrounding plasma?</a> – techexplorist.com</li>
-                </ul>
+            <img class="portrait" src="images/PIC.jpeg" width="899" height="900" alt="Mohamad Shalaby">
+            <div class="profile-info">
+                <div>
+                    <a href="https://uwaterloo.ca/astrophysics-centre/" target="_blank" rel="noopener">Waterloo Centre for Astrophysics</a>
+                    <a href="https://perimeterinstitute.ca/" target="_blank" rel="noopener">Perimeter Institute for Theoretical Physics</a>
+                </div>
+                <a href="mailto:mshalaby@live.ca">mshalaby@live.ca</a>
             </div>
         </section>
 
-    </div>
+        <section class="featured" aria-labelledby="featured-heading">
+            <h2 id="featured-heading">Featured research</h2>
+            <div class="feature-grid">
+                <article>
+                    <h3><a href="research.html#sound-of-universe">The sound of the universe</a></h3>
+                    <p>Relative motion between ordinary matter and dark matter can amplify sound waves through a gravitational resonance.</p>
+                    <div class="feature-links">
+                        <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aea0d0">Paper <span class="sr-only">on resonant gravitational instability</span><span aria-hidden="true">↗</span></a>
+                        <a href="talks.html#sound-talk">Talk and slides <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+                <article>
+                    <h3><a href="research.html#cosmic-ray">Cosmic-ray streaming</a></h3>
+                    <p>In our simulations, cosmic rays bunch together in gyro-phase, limiting the growth of the waves they excite.</p>
+                    <div class="feature-links">
+                        <a href="https://arxiv.org/abs/2609.30376">Preprint <span class="sr-only">on cosmic-ray streaming</span><span aria-hidden="true">↗</span></a>
+                        <a href="NLLDShell.html#animations">Simulations <span class="sr-only">of cosmic-ray streaming</span><span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+                <article>
+                    <h3><a href="research.html#dark-photon">Dark photon dark matter</a></h3>
+                    <p>Nonlinear plasma effects limit the conversion of dark photons into plasma waves, weakening early-universe constraints.</p>
+                    <div class="feature-links">
+                        <a href="https://doi.org/10.1103/98cx-7t43">Paper <span class="sr-only">on dark photon dark matter</span><span aria-hidden="true">↗</span></a>
+                        <a href="DPDM.html#animations">Simulations <span class="sr-only">of dark photon dark matter</span><span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section press" aria-labelledby="press-heading">
+            <h2 id="press-heading">Press coverage</h2>
+            <div class="press-tabs" role="group" aria-label="Show press coverage" hidden>
+                <button class="press-tab" id="highlights" aria-pressed="true" aria-controls="press-list">Highlights</button>
+                <button class="press-tab" id="full" aria-pressed="false" aria-controls="press-list">Complete list</button>
+            </div>
+            <div class="press-list" id="press-list">
+                <section>
+                    <h3>Dark photon dark matter</h3>
+                    <ul>
+                        <li data-highlight><a href="https://perimeterinstitute.ca/news/new-study-widens-hunt-dark-photons" target="_blank" rel="noopener">New Study Widens the Hunt for Dark Photons</a> – perimeterinstitute.ca</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Cosmic rays and plasma instabilities</h3>
+                    <ul>
+                        <li data-highlight><a href="https://phys.org/news/2023-12-plasma-instability-nature-cosmic-rays.html" target="_blank" rel="noopener">New plasma instability sheds light on the nature of cosmic rays</a> – phys.org</li>
+                        <li data-highlight><a href="https://www.aip.de/en/news/new-plasma-instability/" target="_blank" rel="noopener">AIP press release on new plasma instability</a> – AIP (English &amp; German)</li>
+                        <li data-highlight><a href="https://scitechdaily.com/riding-the-cosmic-wave-how-plasma-instability-is-changing-our-view-of-the-universe/" target="_blank" rel="noopener">Riding the Cosmic Wave: How Plasma Instability Is Changing Our View of the Universe</a> – scitechdaily.com</li>
+                        <li data-highlight><a href="https://www.leibniz-gemeinschaft.de/en/mainnavigation/neues/forschungsnachrichten/forschungsnachrichten-single/newsdetails/der-kosmischen-strahlung-auf-der-spur" target="_blank" rel="noopener">Cosmic wave</a> – Leibniz Association</li>
+                        <li data-highlight><a href="https://thedebrief.org/new-plasma-instability-discovery-could-revolutionize-our-understanding-of-cosmic-rays/" target="_blank" rel="noopener">New Plasma Instability Discovery Could Revolutionize our Understanding of Cosmic Rays</a> – thedebrief.org</li>
+                        <li data-highlight><a href="https://www.science-et-vie.com/ciel-et-espace/astrophysique/des-chercheurs-decouvrent-une-nouvelle-instabilite-du-plasma-qui-eclaire-la-nature-des-rayons-cosmiques-120507.html" target="_blank" rel="noopener">Des chercheurs découvrent une nouvelle instabilité du plasma qui éclaire la nature des rayons cosmiques</a> – science-et-vie.com (French)</li>
+                        <li><a href="https://www.research-in-germany.org/idw-news/en_US/2023/12/2023-12-12_New_plasma_instability_sheds_light_on_the_nature_of_cosmic_rays.html" target="_blank" rel="noopener">German Simulations reveal a new plasma instability, shedding light on cosmic rays' nature</a> – research-in-germany.org</li>
+                        <li><a href="https://www.supercomputingonline.com/latest/62714-german-simulations-reveal-a-new-plasma-instability-shedding-light-on-cosmic-rays-nature" target="_blank" rel="noopener">Riding the Cosmic Wave: How Plasma Instability Is Changing Our View of the Universe</a> – supercomputingonline.com</li>
+                        <li><a href="https://issues.fr/surfer-sur-la-vague-cosmique-comment-linstabilite-du-plasma-change-notre-vision-de-lunivers/" target="_blank" rel="noopener">Surfer sur la vague cosmique : l’instabilité du plasma change notre vision de l’univers</a> – issues.fr (French)</li>
+                        <li><a href="https://skycr.org/2023/12/14/una-nueva-inestabilidad-del-plasma-arroja-luz-sobre-la-naturaleza-de-los-rayos-cosmicos/" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – skycr.org (Spanish)</li>
+                        <li><a href="https://www.scienze.com/news/2023/12/navigando-linstabilita-del-plasma-la-rivoluzione-della-comprensione-dei-raggi-cosmici/" target="_blank" rel="noopener">Navigando l’instabilità del plasma: la rivoluzione della comprensione dei raggi cosmici</a> – scienze.com (Italian)</li>
+                        <li><a href="https://www.bobfm.co.uk/cosmic-rays-are-not-rays/" target="_blank" rel="noopener">Cosmic rays are not rays</a> – bobfm.co.uk</li>
+                        <li><a href="https://list23.com/3644281-how-does-the-cosmic-wave-depend-on-plasma-instability/" target="_blank" rel="noopener">How Does the Cosmic Wave Depend on Plasma Instability?</a> – list23.com</li>
+                        <li><a href="https://www.thedailyscience.org/new-plasma-instability-unveils-secrets-of-cosmic-rays-and-galactic-dynamics.html" target="_blank" rel="noopener">New plasma instability unveils secrets of cosmic rays and galactic dynamics</a> – thedailyscience.org</li>
+                        <li><a href="https://www.brytfmonline.com/cosmic-rays-are-not-rays/" target="_blank" rel="noopener">Cosmic rays are not rays</a> – brytfmonline.com</li>
+                        <li><a href="https://www.meteogiornale.it/2023/12/magazine/navigando-londa-cosmica-come-linstabilita-del-plasma-cambia-la-nostra-visione-delluniverso/" target="_blank" rel="noopener">Navigando l’Onda Cosmica: Come l’Instabilità del Plasma Cambia la Nostra Visione dell’Universo</a> – meteogiornale.it (Italian)</li>
+                        <li><a href="https://rallymundial.net/los-rayos-cosmicos-no-son-rayos/" target="_blank" rel="noopener">Los Rayos Cósmicos No Son Rayos</a> – rallymundial.net (Spanish)</li>
+                        <li><a href="https://www.raumfahrer.net/plasmainstabilitaet-gibt-aufschluss-ueber-ursprung-der-kosmischen-strahlung/" target="_blank" rel="noopener">Plasmainstabilität gibt Aufschluss über Ursprung der kosmischen Strahlung</a> – raumfahrer.net (German)</li>
+                        <li><a href="https://www.cnbeta.com.tw/articles/science/1404869.htm" target="_blank" rel="noopener">等离子体显示出的不稳定性彻底改变了学界对宇宙射线的认识</a> – cnbeta.com (Chinese)</li>
+                        <li><a href="https://www.astronews.com/news/artikel/2023/12/2312-010.shtml" target="_blank" rel="noopener">Neue Plasmainstabilität entdeckt</a> – astronews.com (German)</li>
+                        <li><a href="https://www.innovations-report.com/physics-and-astronomy/new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays/" target="_blank" rel="noopener">Neue Plasmainstabilität gibt Aufschluss über den Ursprung der kosmischen Strahlung</a> – innovations-report.com (German)</li>
+                        <li><a href="https://www.azoquantum.com/News.aspx?newsID=9986" target="_blank" rel="noopener">Realizing the Nature of Cosmic Rays via Novel Plasma Instability</a> – azoquantum.com</li>
+                        <li><a href="https://idw-online.de/de/news825798" target="_blank" rel="noopener">New plasma instability sheds light on the nature of cosmic rays</a> – idw-online.de</li>
+                        <li><a href="https://periodicovanguardia.mx/2023/12/14/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – periodicovanguardia.mx (Spanish)</li>
+                        <li><a href="https://newsroom.id/2023/12/16/bagaimana-ketidakstabilan-plasma-mengubah-pandangan-kita-tentang-alam-semesta/" target="_blank" rel="noopener">Bagaimana Ketidakstabilan Plasma Mengubah Pandangan Kita tentang Alam Semesta</a> – newsroom.id (Indonesian)</li>
+                        <li><a href="https://newsbeezer.com/india/understanding-the-nature-of-cosmic-rays-through-novel-plasma-instability/" target="_blank" rel="noopener">Understanding the nature of cosmic rays through novel plasma instability</a> – newsbeezer.com</li>
+                        <li><a href="https://pro-physik.de/nachrichten/der-ursprung-der-kosmischen-strahlung" target="_blank" rel="noopener">Der Ursprung der kosmischen Strahlung</a> – pro-physik.de (German)</li>
+                        <li><a href="https://www.cronica.com.mx/academia/nuevo-rasgo-plasma-ilustra-naturaleza-rayos-cosmicos.html" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – cronica.com.mx (Spanish)</li>
+                        <li><a href="https://allnewspress.com/deutsch/wie-plasmainstabilitat-unsere-sicht-auf-das-universum-verandert/" target="_blank" rel="noopener">Wie Plasmainstabilität unsere Sicht auf das Universum verändert</a> – allnewspress.com (German)</li>
+                        <li><a href="https://www.europapress.es/ciencia/astronomia/noticia-nuevo-rasgo-plasma-ilustra-naturaleza-rayos-cosmicos-20231213105126.html" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – europapress.es (Spanish)</li>
+                        <li><a href="https://reccom.org/raggi-cosmici-linstabilita-plasma-svela-nuovi-segreti/" target="_blank" rel="noopener">Raggi cosmici: l’instabilità del plasma svela nuovi segreti</a> – reccom.org (Italian)</li>
+                        <li><a href="https://shkence.info/paqendrueshmeria-e-re-e-plazmes-hedh-drite-mbi-natyren-e-rrezeve-kozmike/" target="_blank" rel="noopener">Paqëndrueshmëria e re e plazmës hedh dritë mbi natyrën e rrezeve kozmike</a> – shkence.info (Albanian)</li>
+                        <li><a href="https://p4-r5-01081.page4.com/_blog/22428-astronomie-new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays/" target="_blank" rel="noopener">New plasma instability sheds light on the nature of cosmic rays</a> – page4.com</li>
+                        <li><a href="https://www.infobae.com/america/agencias/2023/12/13/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – infobae.com (Spanish)</li>
+                        <li><a href="https://www.lifetechnology.com/blogs/life-technology-science-news/new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays" target="_blank" rel="noopener">New Plasma Instability Discovery Could Revolutionize our Understanding of Cosmic Rays</a> – lifetechnology.com</li>
+                        <li><a href="https://cest-pas-sorcier.fr/surfer-sur-la-vague-cosmique-linstabilite-du-plasma-revolutionne-notre-vision-de-lunivers/" target="_blank" rel="noopener">SURFER SUR LA VAGUE COSMIQUE : L’INSTABILITÉ DU PLASMA RÉVOLUTIONNE NOTRE VISION DE L’UNIVERS</a> – cest-pas-sorcier.fr (French)</li>
+                        <li><a href="https://www.tayabeixo.org/astronoticias/2023/20231212_nueva-inestabilidad-del-plasma-arroja-luz-sobre-naturaleza-rayos-cosmicos.htm" target="_blank" rel="noopener">New plasma instability sheds light on the nature of cosmic rays</a> – tayabeixo.org</li>
+                        <li><a href="https://www.lanacion.com.ar/agencias/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos-nid13122023/" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – lanacion.com.ar (Spanish)</li>
+                        <li><a href="https://www.inovacaotecnologica.com.br/noticias/noticia.php?artigo=raios-cosmicos-nao-raios-mas-tem-sim-seu-lado-raio&amp;id=010130231226" target="_blank" rel="noopener">Raios cósmicos não são raios - mas têm sim seu lado raio</a> – inovacaotecnologica.com.br (Portuguese)</li>
+                        <li><a href="https://charmingscience.com/new-plasma-instability-sheds-light-on-the-nature-of-cosmic-rays/" target="_blank" rel="noopener">New Plasma Instability Discovery Could Revolutionize our Understanding of Cosmic Rays</a> – charmingscience.com</li>
+                        <li><a href="https://www.ferplei.com/noticias/2023/12/13/ciencia-un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – ferplei.com (Spanish)</li>
+                        <li><a href="https://portaltele.com.ua/news/kosmos/nova-nestabilnist-plazmi-prolivaye-svitlo-na-prirodu-kosmichnih-promeniv.html" target="_blank" rel="noopener">Нова нестабільність плазми проливає світло на природу космічних променів</a> – portaltele.com.ua (Ukrainian)</li>
+                        <li><a href="https://invdes.com.mx/ciencia-ms/un-nuevo-rasgo-del-plasma-ilustra-la-naturaleza-de-los-rayos-cosmicos/" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – invdes.com.mx (Spanish)</li>
+                        <li><a href="https://www.notimerica.com/ciencia-tecnologia/noticia-nuevo-rasgo-plasma-ilustra-naturaleza-rayos-cosmicos-20231213105213.html" target="_blank" rel="noopener">Un nuevo rasgo del plasma ilustra la naturaleza de los rayos cósmicos</a> – notimerica.com (Spanish)</li>
+                        <li><a href="https://www.techexplorist.com/cosmic-ray-particles-interact-surrounding-plasma/78494/" target="_blank" rel="noopener">How do cosmic ray particles interact with the surrounding plasma?</a> – techexplorist.com</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Beam–plasma instabilities</h3>
+                    <ul>
+                        <li data-highlight><a href="https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/growth-of-the-longitudinal-beamplasma-instability-in-the-presence-of-an-inhomogeneous-background/0FCD3273A3EBAA395ADBEB88B6A0C518" target="_blank" rel="noopener">Featured Article on beam-plasma instability</a> – Journal of Plasma Physics (2020)</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>High-energy gamma rays</h3>
+                    <ul>
+                        <li data-highlight><a href="https://aasnova.org/2019/03/18/missing-halos-in-the-high-energy-sky" target="_blank" rel="noopener">Missing Halos in the High-Energy Sky</a> – AAS Nova (2019)</li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <p>&copy; 2026 Mohamad Shalaby</p>
     </footer>
 
     <script>
-        const tabs = document.querySelectorAll('.press-tab');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const target = tab.getAttribute('data-tab');
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                document.getElementById('highlights').style.display = target === 'highlights' ? 'block' : 'none';
-                document.getElementById('full').style.display = target === 'full' ? 'block' : 'none';
-            });
-        });
+        // Both views use the same list so every highlight stays in the full archive.
+        const pressFilters = document.querySelector('.press-tabs');
+        function showPress(selected) {
+            for (const button of pressFilters.children) {
+                button.setAttribute('aria-pressed', button === selected);
+            }
+            for (const group of document.querySelectorAll('.press-list section')) {
+                for (const item of group.querySelectorAll('li')) {
+                    item.hidden = selected.id === 'highlights' && !item.hasAttribute('data-highlight');
+                }
+                group.hidden = !group.querySelector('li:not([hidden])');
+            }
+        }
+        for (const button of pressFilters.children) {
+            button.addEventListener('click', () => showPress(button));
+        }
+        pressFilters.hidden = false;
+        showPress(document.getElementById(location.hash === '#full' ? 'full' : 'highlights'));
     </script>
 
 </body>

@@ -19,19 +19,20 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <header class="compact">
         <div class="container">
             <div class="site-name">Mohamad Shalaby</div>
-            <p>Plasma Astrophysicist &nbsp;|&nbsp; HAPI Research Associate</p>
+            <p>Plasma Astrophysicist <span>HAPI Research Associate</span></p>
         </div>
     </header>
 
-    <nav>
+    <nav aria-label="Main">
         <div class="container">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="research.html" class="active">Research</a></li>
+                <li><a href="research.html" class="active" aria-current="page">Research</a></li>
                 <li><a href="teaching.html">Teaching</a></li>
                 <li><a href="talks.html">Talks</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -39,7 +40,7 @@
         </div>
     </nav>
 
-    <div class="container">
+    <main class="container" id="main" tabindex="-1">
 
         <div class="page-heading">
             <h1>Research</h1>
@@ -47,20 +48,25 @@
 
         <div class="research-layout">
 
-            <aside class="research-sidebar">
+            <aside class="research-sidebar" aria-label="Research projects">
                 <strong>Projects</strong>
-                <a href="#sound-of-universe">Sound of Universe</a>
-                <a href="#cosmic-ray">Cosmic Rays</a>
-                <a href="#electron-shocks">Particle Acceleration</a>
-                <a href="#sharp-code">SHARP Code</a>
-                <a href="#beam-plasma">Beam-Plasma</a>
-                <a href="#dark-photon">Dark Photon</a>
-                <a href="#publications">Publications</a>
+                <button class="project-toggle" aria-controls="projects" aria-expanded="false" hidden>
+                    Browse projects <span aria-hidden="true">⌄</span>
+                </button>
+                <div id="projects">
+                    <a href="#sound-of-universe">Sound of the Universe</a>
+                    <a href="#cosmic-ray">Cosmic Rays</a>
+                    <a href="#electron-shocks">Particle Acceleration</a>
+                    <a href="#sharp-code">SHARP Code</a>
+                    <a href="#beam-plasma">Beam-Plasma</a>
+                    <a href="#dark-photon">Dark Photon</a>
+                    <a href="#publications">Publications</a>
+                </div>
             </aside>
 
             <div class="research-main">
 
-                <div class="research-section" id="sound-of-universe">
+                <div class="research-section" id="sound-of-universe" tabindex="-1">
                     <div class="section-header">
                         <h2 class="section-title">The Sound of the Universe: Resonant Gravitational Instability</h2>
                     </div>
@@ -69,7 +75,7 @@
                         <div class="project-card">
                             <h3>Resonant Gravitational Instability</h3>
                             <p>First comprehensive analysis of a new instability that alters the standard picture of gravitational structure formation, unifying subsonic enhancement and supersonic suppression of baryon perturbations.</p>
-                            <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aea0d0" target="_blank" class="btn btn-outline"> ApJ 1009 203 </a>
+                            <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aea0d0" target="_blank" rel="noopener" class="btn btn-outline">ApJ 1009, 203</a>
                         </div>
                         <div class="project-card">
                             <h3>Astrophysical &amp; Cosmological Implications</h3>
@@ -78,7 +84,7 @@
                     </div>
                 </div>
 
-                <div class="research-section" id="cosmic-ray">
+                <div class="research-section" id="cosmic-ray" tabindex="-1">
                     <div class="section-header">
                         <h2 class="section-title">Cosmic-Ray Transport &amp; Instabilities</h2>
                     </div>
@@ -87,28 +93,23 @@
                         <div class="project-card">
                             <h3>Intermediate-Scale Instability</h3>
                             <p>Cosmic rays excite waves on scales between the gyroradii of ions and electrons, as long as they drift slower than half the electron Alfvén speed. These waves typically grow more than ten times faster than those at the ion gyroscale. They are expected to strengthen cosmic-ray feedback in galaxies and clusters, let shocks start accelerating electrons, and slow the escape of cosmic rays from sources such as supernova remnants, which would create gamma-ray halos around them. Models that treat the background plasma as MHD or Hall-MHD miss this instability.</p>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2021ApJ...908..206S/abstract" target="_blank" class="btn btn-outline">ApJ 2021</a>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2023JPlPh..89f1703S/abstract" target="_blank" class="btn btn-outline">JPP Letter 2023</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2021ApJ...908..206S/abstract" target="_blank" rel="noopener" class="btn btn-outline">ApJ 2021</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2023JPlPh..89f1703S/abstract" target="_blank" rel="noopener" class="btn btn-outline">JPP Letter 2023</a>
                         </div>
                         <div class="project-card">
                             <h3>Nonlinear Saturation Mechanisms</h3>
                             <p>Developing predictive frameworks for nonlinear saturation of CR-driven instabilities which dictate their transport properties in realistic astrophysical conditions.</p>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2025ApJ...979...34L/abstract" target="_blank" class="btn btn-outline">ApJ 2025</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2025ApJ...979...34L/abstract" target="_blank" rel="noopener" class="btn btn-outline">ApJ 2025</a>
                         </div>
-                        <div class="project-card">
+                        <div class="project-card" id="shell-distribution" tabindex="-1">
                             <h3>Saturation Mechanism of Cosmic Ray Streaming Instabilities with a Shell Distribution</h3>
-                            <a href="https://arxiv.org/abs/2609.30376" target="_blank" class="btn btn-outline">arXiv:2609.30376 &amp; submitted to ApJ</a> 
-							<a href="NLLDShell.html" class="btn">View Simulations</a>
-
-<!--
-                            <p>Developing predictive frameworks for nonlinear saturation of CR-driven instabilities which dictate their transport properties in realistic astrophysical conditions.</p>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2025ApJ...979...34L/abstract" target="_blank" class="btn btn-outline">ApJ 2025</a>
--->
+                            <a href="https://arxiv.org/abs/2609.30376" target="_blank" rel="noopener" class="btn btn-outline">arXiv:2609.30376 &amp; submitted to ApJ</a>
+                            <a href="NLLDShell.html" class="btn">View Simulations<span class="sr-only"> of cosmic-ray streaming</span></a>
                         </div>
                     </div>
                 </div>
 
-                <div class="research-section" id="electron-shocks">
+                <div class="research-section" id="electron-shocks" tabindex="-1">
                     <div class="section-header">
                         <h2 class="section-title">Particle Acceleration at Collisionless Shocks</h2>
                     </div>
@@ -118,29 +119,29 @@
                             <div class="viz-content">
                                 <h3>Efficient Electron Acceleration via Intermediate-Scale Instability</h3>
                                 <p>By varying the Alfvénic Mach number, we show that shocks where the intermediate-scale instability operates achieve substantially higher electron acceleration efficiency.</p>
-                                <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac6ce7" target="_blank" class="btn btn-outline">Read Paper</a>
+                                <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac6ce7" target="_blank" rel="noopener" class="btn btn-outline">Read Paper</a>
                             </div>
                         </div>
-                        <div class="viz-card">
+                        <div class="viz-card" id="mass-ratio" tabindex="-1">
                             <div class="viz-content">
                                 <h3>Ion-to-Electron Mass Ratio Effects</h3>
                                 <p>Study demonstrating that simulations using the realistic mass ratio \(m_i/m_e = 1836\) are essential for drawing accurate physical conclusions about shock dynamics.</p>
-                                <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ad99d8" target="_blank" class="btn btn-outline">ApJL 2024</a>
-                                <a href="Pshock_mr.html" class="btn">View Simulations</a>
+                                <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ad99d8" target="_blank" rel="noopener" class="btn btn-outline">ApJL 2024</a>
+                                <a href="Pshock_mr.html" class="btn">View Simulations<span class="sr-only"> for mass ratio</span></a>
                             </div>
                         </div>
-                        <div class="viz-card">
+                        <div class="viz-card" id="magnetization" tabindex="-1">
                             <div class="viz-content">
                                 <h3>Impact of Magnetization on Parallel Shocks</h3>
                                 <p>Investigation of how ion magnetization affects parallel electron-ion collisionless shocks. Strongly magnetized shocks exhibit lower compression ratios and suppressed particle acceleration.</p>
-                                <a href="https://iopscience.iop.org/article/10.3847/1538-4357/adf84f" target="_blank" class="btn btn-outline">ApJ 2025</a>
-                                <a href="Pshock_Sig01.html" class="btn">View Simulations</a>
+                                <a href="https://iopscience.iop.org/article/10.3847/1538-4357/adf84f" target="_blank" rel="noopener" class="btn btn-outline">ApJ 2025</a>
+                                <a href="Pshock_Sig01.html" class="btn">View Simulations<span class="sr-only"> for magnetization</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="research-section" id="sharp-code">
+                <div class="research-section" id="sharp-code" tabindex="-1">
                     <div class="section-header">
                         <h2 class="section-title">SHARP Code Development</h2>
                     </div>
@@ -149,17 +150,17 @@
                         <div class="project-card">
                             <h3>High-Order Accuracy Methods</h3>
                             <p>Implemented up to 5th-order spline interpolation for field gathering and particle scattering, dramatically improving energy conservation over standard PIC methods.</p>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...841...52S/abstract" target="_blank" class="btn btn-outline">ApJ 2017</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...841...52S/abstract" target="_blank" rel="noopener" class="btn btn-outline">ApJ 2017</a>
                         </div>
                         <div class="project-card">
                             <h3>Fluid-PIC: fluid-SHARP</h3>
                             <p>SHARP coupled to a multi-fluid solver. The thermal plasma can be treated as fluids, with closures that emulate Landau damping, while the cosmic rays remain particles. Their interaction can then be followed over macroscopic timescales.</p>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2024JPlPh..90a9004L/abstract" target="_blank" class="btn btn-outline">JPP 2024</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2024JPlPh..90a9004L/abstract" target="_blank" rel="noopener" class="btn btn-outline">JPP 2024</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="research-section" id="beam-plasma">
+                <div class="research-section" id="beam-plasma" tabindex="-1">
                     <div class="section-header">
                         <h2 class="section-title">Beam-Plasma Instabilities</h2>
                     </div>
@@ -168,62 +169,117 @@
                         <div class="project-card">
                             <h3>Resolving the Instability in Simulations</h3>
                             <p>For relativistic, dilute beams only a narrow range of waves is unstable, and simulation boxes must be many orders of magnitude longer than the resonant wavelength to capture it. In shorter boxes the instability grows too slowly and saturates at too low a level.</p>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...848...81S/abstract" target="_blank" class="btn btn-outline">ApJ 2017</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2017ApJ...848...81S/abstract" target="_blank" rel="noopener" class="btn btn-outline">ApJ 2017</a>
                         </div>
                         <div class="project-card">
                             <h3>Inhomogeneous Backgrounds</h3>
                             <p>Variations in the background density slow the growth. In the intergalactic medium they are unlikely to suppress the instability. In the solar wind they can, as type&nbsp;III solar radio bursts show.</p>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2018ApJ...859...45S/abstract" target="_blank" class="btn btn-outline">ApJ 2018</a>
-                            <a href="https://ui.adsabs.harvard.edu/abs/2020JPlPh..86b5301S/abstract" target="_blank" class="btn btn-outline">JPP 2020</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2018ApJ...859...45S/abstract" target="_blank" rel="noopener" class="btn btn-outline">ApJ 2018</a>
+                            <a href="https://ui.adsabs.harvard.edu/abs/2020JPlPh..86b5301S/abstract" target="_blank" rel="noopener" class="btn btn-outline">JPP 2020</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="research-section" id="dark-photon">
+                <div class="research-section" id="dark-photon" tabindex="-1">
                     <div class="section-header">
                         <h2 class="section-title">Dark Photon Dark Matter</h2>
                     </div>
                     <p>Using particle-in-cell simulations, we re-examine and overturn all constraints on dark photon dark matter that rely on its resonant conversion into plasma waves in the early universe. We show that the conversion is highly inefficient, saturating at very low levels due to nonlinear plasma dynamics. These constraints are therefore weaker by factors of 3,000 to 10 million.</p>
                     <div class="card-stack">
-                        <div class="project-card">
+                        <div class="project-card" id="resonant-conversion" tabindex="-1">
                             <h3>Resonant Conversion &amp; Nonlinear Saturation</h3>
                             <p>Hook, Huang &amp; Shalaby (2026): Comprehensive study of dark photon dark matter resonant conversion in the early universe, showing saturation due to nonlinear plasma effects.</p>
-                   				<a href="https://doi.org/10.1103/98cx-7t43" target="_blank" class="btn btn-outline">Phys. Rev. Lett. 137, 071004</a> 
-								<a href="https://arxiv.org/abs/2510.13956" target="_blank" class="btn btn-outline">arXiv:2510.13956</a> 
-                            <a href="DPDM.html" class="btn">View Simulations</a>
+                            <a href="https://doi.org/10.1103/98cx-7t43" target="_blank" rel="noopener" class="btn btn-outline">Phys. Rev. Lett. 137, 071004</a>
+                            <a href="https://arxiv.org/abs/2510.13956" target="_blank" rel="noopener" class="btn btn-outline">arXiv:2510.13956</a>
+                            <a href="DPDM.html" class="btn">View Simulations<span class="sr-only"> for resonant conversion</span></a>
                         </div>
                     </div>
                 </div>
 
-                <div class="publications" id="publications">
+                <div class="publications" id="publications" tabindex="-1">
                     <h2>Selected Publications</h2>
                     <p style="font-size: 0.95rem; margin-bottom: 1.2rem;">
-                        <a href="https://scholar.google.ca/citations?user=KCgpd4UAAAAJ&hl=en" target="_blank" class="btn btn-outline">Full list on Google Scholar</a>
+                        <a href="https://scholar.google.ca/citations?user=KCgpd4UAAAAJ&amp;hl=en" target="_blank" rel="noopener" class="btn btn-outline">Full list on Google Scholar</a>
                     </p>
                     <ul class="pub-list">
-                        <li>[2026] <strong>Shalaby, M.</strong> &amp; Broderick, A., "The Sound of the Universe: A Resonant Gravitational Instability Driven by Baryon–Dark Matter Relative Drift", <em>ApJ 1009 203</em></li>
-                        <li>[2026] Hook, A., Huang, J., &amp; <strong>Shalaby, M.</strong>, "No cosmological constraints on dark photon dark matter from resonant conversion: Impact of nonlinear plasma dynamics", <em>PRL 137, 071004</em></li>
-                        <li>[2025] <strong>Shalaby, M.</strong>, Bret, A., &amp; Fraschetti, F., "Parallel Collisionless Shocks in strongly Magnetized Electron-Ion Plasma. I. Temperature anisotropies", <em>ApJ</em> 991, 26</li>
-                        <li>[2024] <strong>Shalaby, M.</strong>, "Energy Dissipation in Strong Collisionless Shocks: The Crucial Role of Ion-to-electron Scale Separation in Particle-in-cell Simulations", <em>ApJL</em> 977, L43</li>
-                        <li>[2024] Lemmerz, R., <strong>Shalaby, M.</strong>,  Thomas, T., Pfrommer, C., "Coupling multi-fluid dynamics equipped with Landau closures to the particle-in-cell method", <em>JPP 90, 905900104</em></li>
-                        <li>[2023] <strong>Shalaby, M.</strong>, Thomas, T., Pfrommer, C., Lemmerz, R., &amp; Bresci, V., "Deciphering the Physical Basis of the Intermediate-Scale Instability", <em>JPP Letters</em> 89</li>
-                        <li>[2022] <strong>Shalaby, M.</strong>, Lemmerz, R., Thomas, T., &amp; Pfrommer, C., "The Mechanism of Efficient Electron Acceleration at Parallel Non-relativistic Shocks", <em>ApJ</em> 932, 86</li>
-                        <li>[2021] <strong>Shalaby, M.</strong>, Thomas, T., &amp; Pfrommer, C., "A New Cosmic-Ray-Driven Instability", <em>ApJ</em> 908, 206</li>
-                        <li>[2020] <strong>Shalaby, M.</strong> et al., "The Growth of the Longitudinal Beam–Plasma Instability in the Presence of an Inhomogeneous Background", <em>JPP</em> 86 — <strong>Featured Article</strong></li>
-                        <li>[2017] <strong>Shalaby, M.</strong> et al., "Importance of Resolving the Spectral Support of Beam-Plasma Instabilities in Simulations", <em>ApJ</em> 848, 81</li>
-                        <li>[2017] <strong>Shalaby, M.</strong> et al., "SHARP: A Spatially Higher-order, Relativistic Particle-in-Cell Code", <em>ApJ</em> 841, 52</li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/aea0d0">The Sound of the Universe: A Resonant Gravitational Instability Driven by Baryon–Dark Matter Relative Drift</a>
+                            <div><strong>Shalaby, M.</strong> &amp; Broderick, A. (2026). <em>ApJ</em> 1009, 203</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.1103/98cx-7t43">No cosmological constraints on dark photon dark matter from resonant conversion: Impact of nonlinear plasma dynamics</a>
+                            <div>Hook, A., Huang, J., &amp; <strong>Shalaby, M.</strong> (2026). <em>Phys. Rev. Lett.</em> 137, 071004</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/adf84f">Parallel Collisionless Shocks in strongly Magnetized Electron-Ion Plasma. I. Temperature anisotropies</a>
+                            <div><strong>Shalaby, M.</strong>, Bret, A., &amp; Fraschetti, F. (2025). <em>ApJ</em> 991, 26</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/2041-8213/ad99d8">Energy Dissipation in Strong Collisionless Shocks: The Crucial Role of Ion-to-electron Scale Separation in Particle-in-cell Simulations</a>
+                            <div><strong>Shalaby, M.</strong> (2024). <em>ApJL</em> 977, L43</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.1017/S0022377823001113">Coupling multi-fluid dynamics equipped with Landau closures to the particle-in-cell method</a>
+                            <div>Lemmerz, R., <strong>Shalaby, M.</strong>, Thomas, T., &amp; Pfrommer, C. (2024). <em>J. Plasma Phys.</em> 90, 905900104</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.1017/S0022377823001289">Deciphering the Physical Basis of the Intermediate-Scale Instability</a>
+                            <div><strong>Shalaby, M.</strong>, Thomas, T., Pfrommer, C., Lemmerz, R., &amp; Bresci, V. (2023). <em>J. Plasma Phys.</em> 89, 175890603</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/ac6ce7">The Mechanism of Efficient Electron Acceleration at Parallel Non-relativistic Shocks</a>
+                            <div><strong>Shalaby, M.</strong>, Lemmerz, R., Thomas, T., &amp; Pfrommer, C. (2022). <em>ApJ</em> 932, 86</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/abd02d">A New Cosmic-Ray-Driven Instability</a>
+                            <div><strong>Shalaby, M.</strong>, Thomas, T., &amp; Pfrommer, C. (2021). <em>ApJ</em> 908, 206</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.1017/S0022377820000215">The Growth of the Longitudinal Beam–Plasma Instability in the Presence of an Inhomogeneous Background</a>
+                            <div><strong>Shalaby, M.</strong> et al. (2020). <em>J. Plasma Phys.</em> 86, 535860201 · Featured Article</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/aa8b17">Importance of Resolving the Spectral Support of Beam-Plasma Instabilities in Simulations</a>
+                            <div><strong>Shalaby, M.</strong> et al. (2017). <em>ApJ</em> 848, 81</div>
+                        </li>
+                        <li>
+                            <a href="https://doi.org/10.3847/1538-4357/aa6d13">SHARP: A Spatially Higher-order, Relativistic Particle-in-Cell Code</a>
+                            <div><strong>Shalaby, M.</strong> et al. (2017). <em>ApJ</em> 841, 52</div>
+                        </li>
                     </ul>
                 </div>
 
             </div>
         </div>
-    </div>
+    </main>
 
     <footer>
         <p>&copy; 2026 Mohamad Shalaby</p>
     </footer>
 
     <script>
+        const mobile = window.matchMedia('(max-width: 900px)');
+        const toggle = document.querySelector('.project-toggle');
+        const projects = document.getElementById('projects');
+
+        function setMenu(open) {
+            toggle.hidden = !mobile.matches;
+            toggle.setAttribute('aria-expanded', open);
+            projects.hidden = !open;
+        }
+        setMenu(!mobile.matches);
+        mobile.addEventListener('change', () => setMenu(!mobile.matches));
+        toggle.addEventListener('click', () => setMenu(projects.hidden));
+        projects.addEventListener('click', event => {
+            if (mobile.matches && event.target.closest('a')) setMenu(false);
+        });
+        document.querySelector('.research-sidebar').addEventListener('keydown', event => {
+            if (mobile.matches && !projects.hidden && event.key === 'Escape') {
+                setMenu(false);
+                toggle.focus();
+            }
+        });
+
         // Highlight the section being read in the sidebar
         const sideLinks = [...document.querySelectorAll('.research-sidebar a')];
         const sections = sideLinks.map(a => document.querySelector(a.getAttribute('href')));
@@ -241,7 +297,7 @@
             }
             sideLinks.forEach((a, i) => {
                 a.classList.toggle('active', i === current);
-                if (i === current) a.setAttribute('aria-current', 'true');
+                if (i === current) a.setAttribute('aria-current', 'location');
                 else a.removeAttribute('aria-current');
             });
         }
