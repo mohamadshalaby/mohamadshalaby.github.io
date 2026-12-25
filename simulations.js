@@ -21,13 +21,15 @@ function setupPair(panel) {
     const time = controls.querySelector('.pair-time');
     const message = bar.querySelector('.sync-message');
     let playing = false;
+    let waiting = false;
     let startAt = 0;
     let duration = 0;
 
     panel.querySelector('.video-container2').before(bar);
 
     function pause() {
-        playing = false;
+        playing = waiting = false;
+        secondary.playbackRate = 1;
         play.textContent = 'Play both';
         for (const video of videos) {
             if (!video.paused) video.pause();
@@ -74,6 +76,27 @@ function setupPair(panel) {
         ready();
     }
 
+    // When one view runs out of data, hold the other until both can go on.
+    function hold() {
+        if (!playing || waiting || videos.every(video => video.readyState > 2)) return;
+        waiting = true;
+        for (const video of videos) video.pause();
+    }
+
+    function resume() {
+        if (!waiting || !videos.every(video => video.readyState > 2)) return;
+        waiting = false;
+        for (const video of videos) video.play().catch(() => {});
+    }
+
+    // Close small gaps by playing slightly faster or slower. A jump would
+    // freeze the picture while the browser decodes up to the new position.
+    function follow() {
+        const gap = primary.currentTime - secondary.currentTime;
+        if (Math.abs(gap) > 1) secondary.currentTime = primary.currentTime;
+        else secondary.playbackRate = Math.abs(gap) < 0.03 ? 1 : Math.min(2, Math.max(0.5, 1 + gap));
+    }
+
     function onError() {
         if (!enabled.checked) return;
         enabled.checked = false;
@@ -106,17 +129,15 @@ function setupPair(panel) {
             seek(duration);
         });
         video.addEventListener('pause', () => {
-            if (enabled.checked && playing && video.paused && !video.ended) pause();
+            if (enabled.checked && playing && !waiting && video.paused && !video.ended) pause();
         });
+        video.addEventListener('waiting', hold);
+        video.addEventListener('canplay', resume);
     }
     primary.addEventListener('timeupdate', () => {
         if (!enabled.checked || slider.disabled) return;
         updateTime();
-        // Correct drift after buffering without seeking on every decoded frame.
-        if (playing && !primary.seeking && !secondary.seeking &&
-            Math.abs(primary.currentTime - secondary.currentTime) > 0.05) {
-            secondary.currentTime = primary.currentTime;
-        }
+        if (playing && !waiting && !primary.seeking && !secondary.seeking) follow();
     });
     return pause;
 }
