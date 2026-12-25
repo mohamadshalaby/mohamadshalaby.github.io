@@ -668,6 +668,15 @@ button.btn:focus {
     margin-top: 1rem;
 }
 
+.sim-intro a:not(.btn) {
+    color: #2c7da0;
+    text-decoration: none;
+}
+
+.sim-intro a:not(.btn):hover {
+    text-decoration: underline;
+}
+
 .sim-intro .authors + .paper-links {
     margin-top: 0;
 }
