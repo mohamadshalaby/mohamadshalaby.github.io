@@ -1,5 +1,3 @@
-const tabList = document.querySelector('.sim-tabs');
-const tabs = [...tabList.querySelectorAll('[role="tab"]')];
 const template = document.getElementById('sync-template');
 
 function clock(seconds) {
@@ -8,32 +6,53 @@ function clock(seconds) {
     return Math.floor(ticks / 6000) + ':' + remainder;
 }
 
-// Each model has two views of the same time steps. Keep independent controls
-// available by default, and only request metadata when the reader opts in.
+// Each run has two views of the same time steps and its own playback state.
 function setupPair(panel) {
     const videos = [...panel.querySelectorAll('video')];
     const [primary, secondary] = videos;
-    const bar = template.content.firstElementChild.cloneNode(true);
-    const enabled = bar.querySelector('input[type="checkbox"]');
-    const controls = bar.querySelector('.pair-controls');
-    const play = controls.querySelector('button');
+    const head = panel.querySelector('.sim-head');
+    head.append(template.content.cloneNode(true));
+    const play = head.querySelector('.pair-play');
+    const controls = head.querySelector('.pair-controls');
     const slider = controls.querySelector('input');
+    const unlinkButton = controls.querySelector('button');
     const time = controls.querySelector('.pair-time');
-    const message = bar.querySelector('.sync-message');
+    const message = head.querySelector('.sync-message');
+    const failure = head.querySelector('.pair-error');
+    const model = head.querySelector('h3').textContent;
     let playing = false;
     let waiting = false;
     let startAt = 0;
     let duration = 0;
 
-    panel.querySelector('.video-container2').before(bar);
+    slider.setAttribute('aria-label', 'Seek both videos for ' + model);
+    unlinkButton.setAttribute('aria-label', 'Unlink videos for ' + model);
+
+    function setPlaying(active) {
+        playing = active;
+        play.textContent = active ? 'Pause both' : 'Play both';
+        play.setAttribute('aria-label', play.textContent + ' videos for ' + model);
+    }
+    setPlaying(false);
 
     function pause() {
-        playing = waiting = false;
-        secondary.playbackRate = 1;
-        play.textContent = 'Play both';
-        for (const video of videos) {
-            if (!video.paused) video.pause();
-        }
+        setPlaying(false);
+        waiting = false;
+        message.textContent = '';
+        for (const video of videos) video.pause();
+        if (!controls.hidden) secondary.playbackRate = 1;
+    }
+
+    function unlink() {
+        pause();
+        controls.hidden = true;
+        for (const video of videos) video.controls = true;
+    }
+
+    function onError() {
+        if (controls.hidden) return;
+        unlink();
+        failure.textContent = 'Could not sync the videos. Use the individual players to try again.';
     }
 
     function updateTime() {
@@ -47,26 +66,37 @@ function setupPair(panel) {
         updateTime();
     }
 
-    function ready() {
-        if (!enabled.checked || !videos.every(v => Number.isFinite(v.duration))) return;
-        // Limit seeks to the interval covered by both views.
-        duration = Math.min(primary.duration, secondary.duration);
-        slider.max = duration;
-        slider.disabled = play.disabled = false;
-        message.textContent = '';
-        seek(Math.min(startAt, duration));
+    async function playBoth() {
+        try {
+            await Promise.all(videos.map(video => video.play()));
+        } catch (error) {
+            // Pausing or buffering can interrupt a pending play request.
+            if (playing && error.name !== 'AbortError') onError();
+        }
     }
 
-    function setSync() {
-        pause();
-        controls.hidden = !enabled.checked;
+    function ready() {
+        if (controls.hidden || !slider.disabled || !videos.every(v => Number.isFinite(v.duration))) return;
+        duration = Math.min(primary.duration, secondary.duration);
+        slider.max = duration;
+        slider.disabled = false;
         message.textContent = '';
-        for (const video of videos) video.controls = !enabled.checked;
-        if (!enabled.checked) return;
-        startAt = primary.currentTime || secondary.currentTime;
-        play.disabled = slider.disabled = true;
-        message.textContent = 'Loading both videos…';
+        seek(startAt >= duration ? 0 : startAt);
+        if (playing) playBoth();
+    }
+
+    function link() {
+        // Continue from the furthest view when switching from individual playback.
+        startAt = Math.max(primary.currentTime, secondary.currentTime);
+        controls.hidden = false;
+        slider.disabled = true;
+        slider.value = 0;
+        time.textContent = '';
+        failure.textContent = '';
+        message.textContent = 'Loading…';
         for (const video of videos) {
+            video.pause();
+            video.controls = false;
             video.playbackRate = 1;
             if (!video.readyState) {
                 video.preload = 'metadata';
@@ -80,43 +110,39 @@ function setupPair(panel) {
     function hold() {
         if (!playing || waiting || videos.every(video => video.readyState > 2)) return;
         waiting = true;
+        message.textContent = 'Buffering…';
         for (const video of videos) video.pause();
     }
 
     function resume() {
         if (!waiting || !videos.every(video => video.readyState > 2)) return;
         waiting = false;
-        for (const video of videos) video.play().catch(() => {});
+        message.textContent = '';
+        playBoth();
     }
 
-    // Close small gaps by playing slightly faster or slower. A jump would
-    // freeze the picture while the browser decodes up to the new position.
+    // Correct small gaps by changing speed to avoid decoding a new frame on every tick.
     function follow() {
         const gap = primary.currentTime - secondary.currentTime;
         if (Math.abs(gap) > 1) secondary.currentTime = primary.currentTime;
         else secondary.playbackRate = Math.abs(gap) < 0.03 ? 1 : Math.min(2, Math.max(0.5, 1 + gap));
     }
 
-    function onError() {
-        if (!enabled.checked) return;
-        enabled.checked = false;
-        setSync();
-        message.textContent = 'Could not sync the videos. Use the individual players to try again.';
-    }
-
-    enabled.addEventListener('change', setSync);
+    unlinkButton.addEventListener('click', () => {
+        unlink();
+        play.focus({ preventScroll: true });
+    });
     slider.addEventListener('input', () => seek(slider.valueAsNumber));
-    play.addEventListener('click', async () => {
+    play.addEventListener('click', () => {
         if (playing) return pause();
-        if (primary.ended || secondary.ended || primary.currentTime >= duration) seek(0);
-        playing = true;
-        play.textContent = 'Pause both';
-        try {
-            await Promise.all(videos.map(video => video.play()));
-        } catch (error) {
-            // Switching tabs or pausing can cancel a pending play request.
-            if (playing && error.name !== 'AbortError') onError();
+        setPlaying(true);
+        if (controls.hidden) return link();
+        if (slider.disabled) {
+            message.textContent = 'Loading…';
+            return; // The metadata event starts playback.
         }
+        if (primary.ended || secondary.ended || primary.currentTime >= duration) seek(0);
+        playBoth();
     });
 
     for (const video of videos) {
@@ -124,58 +150,25 @@ function setupPair(panel) {
         video.addEventListener('error', onError);
         video.querySelector('source').addEventListener('error', onError);
         video.addEventListener('ended', () => {
-            if (!enabled.checked || !playing) return;
+            if (!playing) return;
             pause();
             seek(duration);
         });
         video.addEventListener('pause', () => {
-            if (enabled.checked && playing && !waiting && video.paused && !video.ended) pause();
+            if (playing && !waiting && !slider.disabled && video.paused && !video.ended) pause();
         });
         video.addEventListener('waiting', hold);
         video.addEventListener('canplay', resume);
     }
     primary.addEventListener('timeupdate', () => {
-        if (!enabled.checked || slider.disabled) return;
+        if (controls.hidden || slider.disabled) return;
         updateTime();
         if (playing && !waiting && !primary.seeking && !secondary.seeking) follow();
     });
     return pause;
 }
 
-const models = tabs.map(tab => {
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    return { tab, panel, pause: setupPair(panel) };
-});
-
-function selectTab(selected) {
-    for (const { tab, panel, pause } of models) {
-        const active = selected === tab;
-        if (!active) pause();
-        tab.setAttribute('aria-selected', active);
-        tab.tabIndex = active ? 0 : -1;
-        panel.hidden = !active;
-    }
-}
-
-tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', event => {
-        const positions = {
-            ArrowLeft: (index + tabs.length - 1) % tabs.length,
-            ArrowRight: (index + 1) % tabs.length,
-            Home: 0,
-            End: tabs.length - 1
-        };
-        const next = tabs[positions[event.key]];
-        if (!next) return;
-        event.preventDefault();
-        selectTab(next);
-        next.focus();
-    });
-});
-
-tabList.hidden = false;
-selectTab(models.find(model => model.panel.id === location.hash.slice(1))?.tab || tabs[0]);
+const pausePairs = Array.from(document.querySelectorAll('.sim-panel'), setupPair);
 document.addEventListener('visibilitychange', () => {
-    if (document.hidden) models.forEach(model => model.pause());
+    if (document.hidden) pausePairs.forEach(pause => pause());
 });
